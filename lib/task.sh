@@ -11,6 +11,7 @@ helpTask() {
         add, -a <task(s)>         Add new task(s)
         clear                     Delete all tasks
         done, -d <number(s)>      Mark one or more tasks as completed and remove them from the list
+        history (clear)           Show (clear) the archive of tasks already completed
 EOF
 }
 
@@ -38,6 +39,7 @@ clear() {
     case $response in
         [yY][eE][sS]|[yY])
             : > "$tasks"
+            echo "Tasks cleared"
             ;;
     esac
 }
@@ -54,16 +56,21 @@ mark_done() {
 }
 
 history() {
-    if [[ -f $archive ]] ; then
-        if [[ -s "$archive" ]]; then
-            cat "$archive" | nl -w 1 -s ". " "$archive"
-        else
-            echo "You have no tasks in your archive"
-        fi
+    if [[ $1 == "clear" ]]; then
+        : > "$archive"
+        echo "History cleared"
     else
-        touch "$tasks"
-        list
-    fi   
+        if [[ -f $archive ]] ; then
+            if [[ -s "$archive" ]]; then
+                cat "$archive" | nl -w 1 -s ". " "$archive"
+            else
+                echo "You have no tasks in your archive"
+            fi
+        else
+            touch "$tasks"
+            list
+        fi   
+    fi
 }
 
 task() {
@@ -90,7 +97,7 @@ task() {
         mark_done "$@"
         ;;
     history)
-        history
+        history "$@"
         ;;
 esac
 }

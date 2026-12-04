@@ -16,8 +16,9 @@ help() {
 
        task list, list, -l                  List all the tasks you have to do.
        task add, add, -a <task(s)>          Add new task(s)
-       task clear                           Delete all tasks
        task done, done, -d <number(s)>      Mark one or more tasks as completed and remove them from the list
+       task clear                           Delete all tasks
+       task history (clear)                 Show (clear) the archive of tasks already completed
 EOF
 }
 
