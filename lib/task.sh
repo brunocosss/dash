@@ -1,4 +1,5 @@
 tasks="$PROGRAM_DIR/resources/tasks.txt"
+archive="$PROGRAM_DIR/resources/archive.txt"
 
 helpTask() {
     cat <<- EOF
@@ -42,11 +43,14 @@ clear() {
 }
 
 mark_done() {
-    local sed_expression=""
+    local sed_delete=""
+    local sed_save=""
     for dones in "$@"; do
-        sed_expression+="${dones}d;"
+        sed_save+="${dones}p;"
+        sed_delete+="${dones}d;"
     done
-    sed -i -e "$sed_expression" "$tasks"
+    sed -n "$sed_save" "$tasks" >> "$archive"
+    sed -i -e "$sed_delete" "$tasks"
 }
 
 task() {
