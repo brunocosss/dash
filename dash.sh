@@ -14,12 +14,12 @@ help() {
 
        ${BOLD}TASKS${RESET}
 
-       task list, list, -l                  List all the tasks you have to do.
-       task add, add, -a <task(s)>          Add new task(s)
-       task done, done, -d <number(s)>      Mark one or more tasks as completed and remove them from the list
-       task clear                           Delete all tasks
-       task edit <number> "text"            Edit the text of a task
-       task history (clear)                 Show (clear) the archive of tasks already completed
+       task list, list, -l                                    List all the tasks you have to do.
+       task add, add, -a [-p high | med | low] <task>         Add a new task and assign a priority
+       task done, done, -d <number(s)>                        Mark one or more tasks as completed and remove them from the list
+       task clear                                             Delete all tasks
+       task edit <number> "text"                              Edit the text of a task
+       task history (clear)                                   Show (clear) the archive of tasks already completed
 EOF
 }
 

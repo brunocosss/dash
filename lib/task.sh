@@ -6,33 +6,51 @@ helpTask() {
     Usage: dash task [OPTIONS]
 
     Options:
-        help, -h                  Show this message
-        list, -l                  List all the tasks you have to do.
-        add, -a <task(s)>         Add new task(s)
-        done, -d <number(s)>      Mark one or more tasks as completed and remove them from the list
-        clear                     Delete all tasks
-        edit <number> "text"      Edit the text of a task
-        history (clear)           Show (clear) the archive of tasks already completed
+        help, -h                                        Show this message
+        list, -l                                        List all the tasks you have to do.
+        add, -a [-p high | med | low] <task>            Add a new task and assign a priority
+        done, -d <number(s)>                            Mark one or more tasks as completed and remove them from the list
+        clear                                           Delete all tasks
+        edit <number> "text"                            Edit the text of a task
+        history (clear)                                 Show (clear) the archive of tasks already completed
 EOF
 }
 
 list() {
-    if [[ -f $tasks ]] ; then
-        if [[ -s "$tasks" ]]; then
-            cat "$tasks" | nl -w 1 -s ". " "$tasks"
+    if [[ $1 != "clear" ]]; then
+        if [[ -f $tasks ]] ; then
+            if [[ -s "$tasks" ]]; then
+                cat "$tasks" | nl -w 1 -s ". " "$tasks"
+            else
+                echo "Empty list"
+            fi
         else
-            echo "Empty list"
+            touch "$tasks"
+            list
         fi
     else
-        touch "$tasks"
-        list
+        clear
     fi
 }
 
 add() {
-    for task in "$@"; do
-        echo "$task" >> "$tasks"
-    done
+    if [[ $# -eq 3 && $1 == '-p' ]]; then
+        case $2 in
+        low | l)
+            echo "${GREEN}$3${RESET}" >> "$tasks"
+            ;;
+        med | m)
+            echo "${YELLOW}$3${RESET}" >> "$tasks"
+            ;;
+        high | h)
+            echo "${RED}$3${RESET}" >> "$tasks"
+            ;;
+        esac
+    elif [[ $# -eq 1 && $1 != '-p' ]]; then
+        echo "$1" >> "$tasks"
+    else
+        helpTask
+    fi
 }
 
 clear() {
@@ -84,7 +102,7 @@ task() {
 
     case "$subcommand" in 
     list | -l)
-        list
+        list "$@"
         ;;
     add | -a)
         add "$@"
