@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+#Esto de abajo funciona solo en Linux, cambiar si quiero que funcione en MacOS
+PROGRAM_DIR="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
+source "$PROGRAM_DIR/lib/task.sh"
+source "$PROGRAM_DIR/lib/utils.sh"
+
+help() {
+    cat <<- EOF
+    Usage: dash [OPTIONS]
+
+    Options:
+       help, -h                  Show this message
+
+       ${BOLD}TASKS${RESET}
+
+       task list, list, -l                  List all the tasks you have to do.
+       task add, add, -a <task(s)>          Add new task(s)
+       task clear                           Delete all tasks
+       task done, done, -d <number(s)>      Mark one or more tasks as completed and remove them from the list
+EOF
+}
+
+subcommand="$1"
+shift || true
+
+case "$subcommand" in 
+    "" | help | -h)
+        help
+        ;;
+    task)
+        task "$@"
+        ;;
+    list | -l)
+        list
+        ;;
+    add | -a)
+        add "$@"
+        ;;
+    done | -d)
+        mark_done "$@"
+        ;;
+esac
