@@ -26,9 +26,6 @@ subcommand="$1"
 shift || true
 
 case "$subcommand" in 
-    "" | help | -h)
-        help
-        ;;
     task)
         task "$@"
         ;;
@@ -40,5 +37,8 @@ case "$subcommand" in
         ;;
     done | -d)
         mark_done "$@"
+        ;;
+    *)
+        help
         ;;
 esac

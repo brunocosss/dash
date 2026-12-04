@@ -55,6 +55,10 @@ mark_done() {
     sed -i -e "$sed_delete" "$tasks"
 }
 
+edit() {
+    sed -i "${1}s/.*/$2/" "$tasks"
+}
+
 history() {
     if [[ $1 == "clear" ]]; then
         : > "$archive"
@@ -78,9 +82,6 @@ task() {
     shift || true
 
     case "$subcommand" in 
-    "")
-        helpTask
-        ;;
     list | -l)
         list
         ;;
@@ -90,14 +91,17 @@ task() {
     clear)
         clear
         ;;
-    help | -h)
-        helpTask
-        ;;
     done | -d)
         mark_done "$@"
         ;;
-    history)
+    edit)
+        edit "$@"
+        ;;
+    history | archive)
         history "$@"
+        ;;
+    *)
+        helpTask
         ;;
 esac
 }
