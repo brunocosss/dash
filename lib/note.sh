@@ -1,4 +1,5 @@
 NOTES_DIR="$PROGRAM_DIR/resources/notes"
+quickNotes="$NOTES_DIR/quicks.txt"
 EDITOR=nano
 
 helpNotes() {
@@ -9,7 +10,7 @@ helpNotes() {
         help, -h                                         Show this message
         new "Title"                                      Create a new note and open the text editor on it
         quick, quick "text"                              Create a quick short note without opening the text editor
-        list                                             Show a table of all the notes you have highlighting quick notes.
+        list (quick)                                     Show a table with the title of all the notes you have, or the content of all the quick notes.
         view <number|name>                               Display the content of a note in the terminal
         edit <number|name>                               Open a note in the text editor
         search <keyword>                                 Search inside every note printing the title and the line where the keyword is said
@@ -24,6 +25,10 @@ new(){
     ${EDITOR} "$NOTES_DIR"/"$notename".txt
 }
 
+quick(){
+    echo "$1" >> "$quickNotes"
+}
+
 note(){
     subcommand=$1
     shift || true
@@ -31,6 +36,9 @@ note(){
     case $subcommand in
     new)
         new "$@"
+        ;;
+    quick)
+        quick "$@"
         ;;
     *)
         helpNotes

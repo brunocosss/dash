@@ -52,6 +52,9 @@ case "$subcommand" in
     done | -d)
         mark_done "$@"
         ;;
+    quick)
+        quick "$@"
+        ;;
     *)
         help
         ;;
