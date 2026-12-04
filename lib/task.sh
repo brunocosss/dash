@@ -9,8 +9,9 @@ helpTask() {
         help, -h                  Show this message
         list, -l                  List all the tasks you have to do.
         add, -a <task(s)>         Add new task(s)
-        clear                     Delete all tasks
         done, -d <number(s)>      Mark one or more tasks as completed and remove them from the list
+        clear                     Delete all tasks
+        edit <number> "text"      Edit the text of a task
         history (clear)           Show (clear) the archive of tasks already completed
 EOF
 }
