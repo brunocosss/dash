@@ -49,7 +49,7 @@ mark_done() {
         sed_save+="${dones}p;"
         sed_delete+="${dones}d;"
     done
-    sed -n "$sed_save" "$tasks" >> "$archive"
+    sed -n "$sed_save" "$tasks" | awk ' NF { print $0, strftime("[%d-%m-%Y %H:%M:%S]"); next } { print }' >> "$archive"
     sed -i -e "$sed_delete" "$tasks"
 }
 
