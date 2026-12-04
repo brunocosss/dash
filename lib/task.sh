@@ -53,6 +53,19 @@ mark_done() {
     sed -i -e "$sed_delete" "$tasks"
 }
 
+history() {
+    if [[ -f $archive ]] ; then
+        if [[ -s "$archive" ]]; then
+            cat "$archive" | nl -w 1 -s ". " "$archive"
+        else
+            echo "You have no tasks in your archive"
+        fi
+    else
+        touch "$tasks"
+        list
+    fi   
+}
+
 task() {
     subcommand="$1"
     shift || true
@@ -75,6 +88,9 @@ task() {
         ;;
     done | -d)
         mark_done "$@"
+        ;;
+    history)
+        history
         ;;
 esac
 }
