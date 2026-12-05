@@ -16,7 +16,7 @@ helpTask() {
 EOF
 }
 
-list() {
+listTasks() {
     if [[ $1 != "clear" ]]; then
         if [[ -f $tasks ]] ; then
             if [[ -s "$tasks" ]]; then
@@ -102,7 +102,7 @@ task() {
 
     case "$subcommand" in 
     list | -l)
-        list "$@"
+        listTasks "$@"
         ;;
     add | -a)
         add "$@"

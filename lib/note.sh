@@ -29,6 +29,22 @@ quick(){
     echo "$1" >> "$quickNotes"
 }
 
+listNotes(){
+    if [[ $1 == 'quick' ]]; then
+        cat "$quickNotes" | nl -w 1 -s ". " "$quickNotes"
+    else
+        mapfile -t notes < <(basename -a "$NOTES_DIR/"*.txt | sort)
+        local i=0
+        for note in "${notes[@]}"; do
+            ((i++))
+            local date=${note%%_*}
+            local name=${note#*_}
+            printf "| %-s | %-s | %-s | \n" "$i" "$date" "${name%.*}"
+            
+        done
+    fi
+}
+
 note(){
     subcommand=$1
     shift || true
@@ -39,6 +55,9 @@ note(){
         ;;
     quick)
         quick "$@"
+        ;;
+    list)
+        listNotes "$@"
         ;;
     *)
         helpNotes

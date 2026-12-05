@@ -44,7 +44,7 @@ case "$subcommand" in
         note "$@"
         ;;
     list | -l)
-        list "$@"
+        listTasks "$@"
         ;;
     add | -a)
         add "$@"
