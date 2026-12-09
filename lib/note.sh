@@ -1,5 +1,5 @@
 NOTES_DIR="$PROGRAM_DIR/resources/notes"
-quickNotes="$NOTES_DIR/quicks.txt"
+quickNotes="$NOTES_DIR/quicks/quicks.txt"
 EDITOR=nano
 
 helpNotes() {
@@ -34,13 +34,23 @@ listNotes(){
         cat "$quickNotes" | nl -w 1 -s ". " "$quickNotes"
     else
         mapfile -t notes < <(basename -a "$NOTES_DIR/"*.txt | sort)
+        local name_width=4
+        local number_width=3
         local i=0
+        for note in "${notes[@]}"; do
+            ((i++))
+            local name=${note#*_}
+            if (( ${#name} > name_width )); then
+                name_width=${#name}
+            fi
+        done
+        local i=0
+        printf "| %-s | %-s | %-s | \n" "$(center Nr. "$number_width")" "$(center Name "$name_width")" "$(center Date 10)"
         for note in "${notes[@]}"; do
             ((i++))
             local date=${note%%_*}
             local name=${note#*_}
-            printf "| %-s | %-s | %-s | \n" "$i" "$date" "${name%.*}"
-            
+            printf "| %-s | %-s | %-s | \n" "$(center $i "$number_width")" "$(center "${name%.*}" "$name_width")" "$date"
         done
     fi
 }

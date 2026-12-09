@@ -26,7 +26,7 @@ help() {
 
        note new "Title"                                       Create a new note and open the text editor on it
        note quick, quick "text"                               Create a quick short note without opening the text editor
-       note list                                              Show a table of all the notes you have highlighting quick notes.
+       note list (quick)                                      Show a table with the title of all the notes you have, or the content of all the quick notes.
        note view <number|name>                                Display the content of a note in the terminal
        note edit <number|name>                                Open a note in the text editor
        note search <keyword>                                  Search inside every note printing the title and the line where the keyword is said
