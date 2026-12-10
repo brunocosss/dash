@@ -31,7 +31,11 @@ quick(){
 
 listNotes(){
     if [[ $1 == 'quick' ]]; then
-        cat "$quickNotes" | nl -w 1 -s ". " "$quickNotes"
+        if [[ -s "$quickNotes" ]]; then
+            cat "$quickNotes" | nl -w 1 -s ". " "$quickNotes"
+        else
+            echo "Empty List"
+        fi
     else
         mapfile -t notes < <(basename -a "$NOTES_DIR/"*.txt | sort)
         local name_width=4
