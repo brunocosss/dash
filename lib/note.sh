@@ -63,6 +63,15 @@ listNotes(){
     fi
 }
 
+view(){
+    if (( $# == 1 )); then
+        mapfile -t notes < <(basename -a "$NOTES_DIR/"*.txt | sort)
+        cat "$NOTES_DIR/${notes[$1-1]}"
+    else
+        helpNotes
+    fi
+}
+
 note(){
     subcommand=$1
     shift || true
@@ -76,6 +85,9 @@ note(){
         ;;
     list)
         listNotes "$@"
+        ;;
+    view)
+        view "$@"
         ;;
     *)
         helpNotes
