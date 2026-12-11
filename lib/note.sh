@@ -65,8 +65,25 @@ listNotes(){
 
 view(){
     if (( $# == 1 )); then
-        mapfile -t notes < <(basename -a "$NOTES_DIR/"*.txt | sort)
-        cat "$NOTES_DIR/${notes[$1-1]}"
+        if [[ "$1" =~ ^[0-9]+$ ]]; then
+            mapfile -t notes < <(basename -a "$NOTES_DIR/"*.txt | sort)
+            cat "$NOTES_DIR/${notes[$1-1]}"
+        else
+            cat "$(find "$NOTES_DIR" -maxdepth 1 -type f -iname "*_${1}*")"
+        fi
+    else
+        helpNotes
+    fi
+}
+
+edit(){
+    if (( $# == 1 )); then
+        if [[ "$1" =~ ^[0-9]+$ ]]; then
+            mapfile -t notes < <(basename -a "$NOTES_DIR/"*.txt | sort)
+            nano "$NOTES_DIR/${notes[$1-1]}"
+        else
+            nano "$(find "$NOTES_DIR" -maxdepth 1 -type f -iname "*_${1}*")"
+        fi
     else
         helpNotes
     fi
@@ -88,6 +105,9 @@ note(){
         ;;
     view)
         view "$@"
+        ;;
+    edit)
+        edit "$@"
         ;;
     *)
         helpNotes
