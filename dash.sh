@@ -4,6 +4,7 @@
 PROGRAM_DIR="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
 source "$PROGRAM_DIR/lib/task.sh"
 source "$PROGRAM_DIR/lib/note.sh"
+source "$PROGRAM_DIR/lib/timer.sh"
 source "$PROGRAM_DIR/lib/utils.sh"
 
 help() {
@@ -26,11 +27,16 @@ help() {
 
        note new "Title"                                       Create a new note and open the text editor on it
        note quick, quick "text"                               Create a quick short note without opening the text editor
-       note list (quick)                                      Show a table with the title of all the notes you have, or the content of all the quick notes.
+       note list (quick)                                      Show a table with the title of all the notes you have, or the content of all the quick notes
        note view <number|name>                                Display the content of a note in the terminal
        note edit <number|name>                                Open a note in the text editor
        note search <keyword>                                  Search inside every note printing the title and the line where the keyword is said
        note rm (quick) <number|name>                          Remove a (quick) note
+
+       ${BOLD}TIMER${RESET}
+
+       timer [minutes]                                        Start a timer.
+       timer pomodoro                                         Start a pomodoro timer. 25 minutes, 5 minutes break and a 20 minutes break after four intervals
 EOF
 }
 
@@ -43,6 +49,9 @@ case "$subcommand" in
         ;;
     note)
         note "$@"
+        ;;
+    timer)
+        timer "$@"
         ;;
     list | -l)
         listTasks "$@"
