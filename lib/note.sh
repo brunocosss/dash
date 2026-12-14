@@ -89,6 +89,25 @@ edit(){
     fi
 }
 
+search(){
+    if (( $# == 1 )); then
+        mapfile -d '' -t matches < <(grep -lisZ "$1" "$NOTES_DIR"/*)
+        for match in "${matches[@]}"; do
+            local basename
+            local name
+            local line
+            basename=$(basename "$match")
+            name=${basename#*_}
+            line=$(grep -i --color=always "$1" "$match")
+            echo "${GREEN}$name  ->${RESET}   $line"
+            echo
+        done
+    else
+        helpNotes
+    fi
+}
+
+
 note(){
     subcommand=$1
     shift || true
@@ -108,6 +127,12 @@ note(){
         ;;
     edit)
         edit "$@"
+        ;;
+    search)
+        search "$@"
+        ;;
+    rm)
+        remove "$@"
         ;;
     *)
         helpNotes
