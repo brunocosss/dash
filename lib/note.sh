@@ -14,6 +14,7 @@ helpNotes() {
         view <number|name>                               Display the content of a note in the terminal
         edit <number|name>                               Open a note in the text editor
         search <keyword>                                 Search inside every note printing the title and the line where the keyword is said
+        rm (quick) <number|name>                         Remove a (quick) note
 EOF
 }
 
@@ -107,6 +108,25 @@ search(){
     fi
 }
 
+
+remove(){
+    if (( $# == 1 || $# == 2 )); then
+        if [[ "$1" == "quick" ]]; then
+            if [[ "$2" =~ ^[0-9]+$  ]]; then
+                sed -i -e "${2}d" "$quickNotes"
+            else
+                helpNotes
+            fi
+        elif [[ "$1" =~ ^[0-9]+$  ]]; then
+            mapfile -t notes < <(basename -a "$NOTES_DIR/"*.txt | sort)
+            rm "$NOTES_DIR/${notes[$1-1]}"
+        else
+            rm "$(find "$NOTES_DIR" -maxdepth 1 -type f -iname "*_${1}*")"
+        fi
+    else
+        helpNotes
+    fi
+}
 
 note(){
     subcommand=$1

@@ -30,6 +30,7 @@ help() {
        note view <number|name>                                Display the content of a note in the terminal
        note edit <number|name>                                Open a note in the text editor
        note search <keyword>                                  Search inside every note printing the title and the line where the keyword is said
+       note rm (quick) <number|name>                          Remove a (quick) note
 EOF
 }
 
