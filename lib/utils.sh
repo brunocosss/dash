@@ -15,3 +15,8 @@ center(){
 
     printf '%*s%s%*s' "$left" "" "$text" "$right" ""
 }
+
+interruption(){
+    printf "\nTimer interrupted after %i seconds\n" "$1"
+    exit 130
+}
