@@ -11,7 +11,7 @@ SHARE_DIR="$PREFIX/share/dash"
 BIN_DIR="$PREFIX/bin"
 
 SUDO=""
-if [[ ! -w "$(dirname "$BIN_DIR")" && ! -w "$BIN_DIR" ]]; then
+if [[ ! -w "$PREFIX" ]]; then
     SUDO="sudo"
 fi
 
