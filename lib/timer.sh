@@ -24,12 +24,21 @@ customTimer(){
     echo "Finished timer"
 }
 
+pomodoro(){
+    for i in {1..5}; do
+        echo "Cycle $i started"
+        customTimer 25
+        echo "Break $i started"
+        customTimer 5
+    done
+    echo "Finished! Take 20 minutes off and start a new cycle"
+}
+
 
 timer(){
     case "$1" in
     pomodoro)
-        shift || true
-        echo xd
+        pomodoro
         ;;
     +([0-9]))
         customTimer "$@"
