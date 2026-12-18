@@ -1,0 +1,2 @@
+[1m Welcome [0m
+Welcome to Dash! Hope you find it useful.
