@@ -26,11 +26,13 @@ customTimer(){
 }
 
 pomodoro(){
-    for i in {1..5}; do
+    for i in {1..4}; do
         echo "Cycle $i started"
         customTimer 25
-        echo "Break $i started"
-        customTimer 5
+        if (( i != 4)); then
+            echo "Break $i started"
+            customTimer 5
+        fi
     done
     echo "Finished! Take 20 minutes off and start a new cycle"
 }
