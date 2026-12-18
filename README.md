@@ -6,7 +6,9 @@ Dash is a command-line tool that allows you to write notes, tasks and set timers
 
 ## Preview
 
-![Help command preview](./resources/preview.png)
+![Help command preview](./resources/preview1.png)
+![Note list preview](./resources/preview2.png)
+![Task list preview](./resources/preview3.png)
 
 ## Requirements
 - Linux

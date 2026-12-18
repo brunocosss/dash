@@ -7,7 +7,7 @@ if [[ "${1:-}" == "--user" ]]; then
     PREFIX="$HOME/.local"
 fi
 
-SHARE_DIR="$PREFIX/share/dash"
+SHARE_DIR="$HOME/.local/share/dash"
 BIN_DIR="$PREFIX/bin"
 
 SUDO=""
@@ -15,10 +15,11 @@ if [[ ! -w "$PREFIX" ]]; then
     SUDO="sudo"
 fi
 
-$SUDO mkdir -p "$SHARE_DIR" "$BIN_DIR"
+$SUDO mkdir -p "$BIN_DIR"
+mkdir -p "$SHARE_DIR"
 
-$SUDO cp -r ./* "$SHARE_DIR/"
-$SUDO chmod +x "$SHARE_DIR/dash.sh"
+cp -R ./* "$SHARE_DIR/"
+chmod +x "$SHARE_DIR/dash.sh"
 
 $SUDO ln -sf "$SHARE_DIR/dash.sh" "$BIN_DIR/dash"
 

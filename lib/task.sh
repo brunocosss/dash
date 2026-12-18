@@ -39,7 +39,7 @@ add() {
         low | l)
             echo "${GREEN}$3${RESET}" >> "$tasks"
             ;;
-        med | m)
+        med | medium | m)
             echo "${YELLOW}$3${RESET}" >> "$tasks"
             ;;
         high | h)
